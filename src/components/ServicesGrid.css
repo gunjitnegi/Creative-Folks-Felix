@@ -1,0 +1,164 @@
+/* ══════════════════════════════════════════
+   SECTION 5 — SERVICES
+   ══════════════════════════════════════════ */
+
+/* ── Section Container ── */
+.services-showcase-section {
+  position: relative;
+  background-color: var(--off-white);
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 10; /* Ensure this sits on top of ImpactSection during crossfade */
+}
+
+.services-pin-container {
+  width: 100%;
+  /* We don't set height: 100vh here, we let GSAP pin it while scrolling. 
+     Just normal layout so it looks good on mobile too. */
+}
+
+/* ── Section Header ── */
+.services-header-fixed {
+  padding: 0 5vw;
+  margin-bottom: 64px;
+}
+
+.services-header-fixed h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--black);
+  margin-top: 16px;
+}
+
+/* ── Horizontal Scrolling Track ── */
+.services-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 32px;
+  padding: 0 calc(50vw - 210px); /* Center 420px cards perfectly on start and end */
+  width: max-content; /* Critical for GSAP horizontal translation */
+  will-change: transform;
+}
+
+/* ── Seamless Card Styles ── */
+.showcase-card {
+  flex: 0 0 420px; /* Fixed width for carousel items */
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Card Media (Top Video Block) */
+.card-media {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  background: #E8E6E1; /* Warm light grey/beige */
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+.card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card Content Side */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Icon */
+.card-icon-container {
+  width: 24px;
+  height: 24px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Typography */
+.card-title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Sub-items (Tags) */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.card-tag {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-tag-dot {
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ══════ Responsive ══════ */
+@media (max-width: 768px) {
+  .services-showcase-section { padding: 80px 0; }
+  .services-header-fixed { margin-bottom: 40px; padding: 0 24px; }
+  
+  /* Reset GSAP track for mobile to stack vertically */
+  .services-track {
+    flex-direction: column;
+    padding: 0 24px;
+    width: 100%;
+    gap: 48px;
+  }
+  
+  .showcase-card { 
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  
+  .card-media {
+    height: 280px;
+  }
+}

@@ -1,0 +1,165 @@
+/* ══════════════════════════════════════════
+   SECTION 2 — FLOATING NAVBAR
+   ══════════════════════════════════════════ */
+
+.floating-nav-wrapper {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  pointer-events: none; /* Let clicks pass through wrapper */
+}
+
+.floating-nav {
+  pointer-events: auto; /* Re-enable clicks on the pill */
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-pill);
+  padding: 8px 8px 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 680px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  
+  /* Initial hidden state */
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.4s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+}
+
+.floating-nav.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Brand ── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.nav-logo-icon {
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+}
+
+/* ── Links ── */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #666666;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--orange);
+}
+
+/* ── CTA ── */
+.nav-cta {
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px);
+  background: #333;
+}
+
+/* ── Mobile Menu Overlay ── */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--black);
+  z-index: 900; /* Behind navbar, above page */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.4s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+}
+
+.mobile-menu-overlay.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-link {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mobile-link:hover, .mobile-link.active {
+  color: var(--orange);
+}
+
+.mobile-cta {
+  margin-top: 24px;
+  background: var(--orange);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 40px;
+  border-radius: var(--radius-pill);
+}
+
+/* ── Mobile ── */
+.nav-hamburger {
+  display: none;
+  color: var(--black);
+  background: transparent;
+  padding: 8px;
+  z-index: 1000;
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta {
+    display: none;
+  }
+  .floating-nav {
+    padding: 12px 24px;
+    width: calc(100% - 48px);
+  }
+  .nav-hamburger {
+    display: block;
+  }
+}
