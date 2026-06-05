@@ -14,7 +14,7 @@ const services = [
     desc: 'Partner with the right creators to amplify your message and build authentic trust at scale.',
     icon: <Users size={24} />,
     tags: ['Creator Partnerships', 'Campaign Management', 'Content Strategy', 'ROI Tracking'],
-    videoSrc: '/services/influencer_marketing.mp4'
+    videoSrc: '/services/s3.mp4'
   },
   {
     id: '02',
@@ -22,7 +22,7 @@ const services = [
     desc: 'ROAS-obsessed paid media across Meta, Google, and emerging channels that drives profitable growth.',
     icon: <Zap size={24} />,
     tags: ['Meta Ads', 'Google Ads', 'Retargeting', 'Funnel Optimisation'],
-    videoSrc: '/services/performance_growth.mp4'
+    videoSrc: '/services/s4.mp4'
   },
   {
     id: '03',
@@ -30,7 +30,7 @@ const services = [
     desc: 'Platform-native content that grows your audience and converts followers into customers.',
     icon: <Share2 size={24} />,
     tags: ['Content Calendar', 'Community Management', 'Short-Form Video', 'Analytics'],
-    videoSrc: '/services/social_media_management.mp4'
+    videoSrc: '/services/s5.mp4'
   },
   {
     id: '04',
@@ -38,7 +38,7 @@ const services = [
     desc: 'Define and refine your brand identity to stand out in competitive markets.',
     icon: <Compass size={24} />,
     tags: ['Brand Positioning', 'Competitor Analysis', 'Market Research', 'GTM Strategy'],
-    videoSrc: '/services/brand_strategy.mp4'
+    videoSrc: '/services/s1.mp4'
   },
   {
     id: '05',
@@ -46,7 +46,7 @@ const services = [
     desc: 'High-quality, scroll-stopping content that tells your brand story effectively.',
     icon: <Camera size={24} />,
     tags: ['Video Production', 'Photography', 'Graphic Design', 'Copywriting'],
-    videoSrc: '/services/content_production.mp4'
+    videoSrc: '/services/s2.mp4'
   },
 ];
 

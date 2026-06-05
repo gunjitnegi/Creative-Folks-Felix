@@ -19,31 +19,29 @@ const caseStudies = [
       { value: '₹12Cr+', label: 'REVENUE' },
       { value: '40.6%', label: 'CONVERSION' }
     ],
-    video: '/impact/D2c.mp4'
+    video: '/impact/v1.mp4'
   },
   {
-    brand: 'Social Media Management',
-    icon: <Share2 size={20} />,
-    color: '#14b8a6',
+    brand: 'Influencer Collab',
+    icon: <Star size={20} />,
+    color: '#ff4d4d',
     badge: 'Viral Growth',
     metrics: [
-      { value: '150K+', label: 'GROWTH' },
-      { value: '5M+', label: 'REACH' },
+      { value: '15M+', label: 'REACH' },
       { value: '8.2%', label: 'ENGAGEMENT' }
     ],
-    video: '/impact/social_media.mp4'
+    video: '/impact/v2.mp4'
   },
   {
-    brand: 'Influencer Marketing',
-    icon: <Star size={20} />,
-    color: '#f59e0b',
+    brand: 'Social Growth',
+    icon: <Share2 size={20} />,
+    color: '#20b2aa',
     badge: 'B2B Scale',
     metrics: [
-      { value: '500+', label: 'CREATORS' },
-      { value: '8X', label: 'ROI' },
-      { value: '98%', label: 'SIGNUPS' }
+      { value: '200K', label: 'FOLLOWERS' },
+      { value: '3.5X', label: 'TRAFFIC' }
     ],
-    video: '/impact/influencer.mp4'
+    video: '/impact/v3.mp4'
   }
 ];
 

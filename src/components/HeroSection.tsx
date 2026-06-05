@@ -359,7 +359,7 @@ const HeroSection: React.FC = () => {
               muted 
               playsInline
             >
-              <source src="/Cinematic_hyper_fast_commerci.mp4" type="video/mp4" />
+              <source src="/hero_bg.mp4" type="video/mp4" />
             </video>
 
             {/* Instagram Notification Overlay */}
