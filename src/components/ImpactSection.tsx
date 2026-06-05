@@ -1,5 +1,5 @@
 import { useGSAP } from '@gsap/react';
-import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Share2, ShoppingBag, Star } from 'lucide-react';
