@@ -51,10 +51,11 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
   React.useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
+        const video = entry.target as HTMLVideoElement;
         if (entry.isIntersecting) {
-          entry.target.play().catch(() => {});
+          video.play().catch(() => {});
         } else {
-          entry.target.pause();
+          video.pause();
         }
       });
     }, { threshold: 0.1 });
