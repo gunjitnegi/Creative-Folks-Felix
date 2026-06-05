@@ -116,7 +116,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
         className="story-metrics"
         style={{ opacity: metricsOpacity, y: metricsY }}
       >
-        {cs.metrics.map((m: any, mIdx: number) => (
+        {cs.metrics.map((m: {value: string, label: string}, mIdx: number) => (
           <div key={mIdx} className="metric-pill">
             <span className="m-value" style={{ color: cs.color }}>{m.value}</span>
             <span className="m-label">{m.label}</span>
