@@ -95,10 +95,9 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
   const rotateY = useTransform(localOffset, [-2, -1, 0, 1, 2], [30, 20, 0, -20, -30]);
   const scale = useTransform(localOffset, [-2, -1, 0, 1, 2], [0.8, 0.9, 1.05, 0.9, 0.8]);
 
-  // Lighting and visibility
+  // Lighting and visibility (swapped slow filter for fast opacity overlay)
   const opacity = useTransform(localOffset, [-2, -1, 0, 1, 2], [0, 0.3, 1, 0.3, 0]);
-  const brightness = useTransform(localOffset, [-2, -1, 0, 1, 2], [0.2, 0.4, 1.2, 0.4, 0.2]);
-  const filter = useMotionTemplate`brightness(${brightness})`;
+  const blackoutOpacity = useTransform(localOffset, [-2, -1, 0, 1, 2], [0.8, 0.6, 0, 0.6, 0.8]);
 
   // Internal card glow
   const cardGlow = useTransform(localOffset, [-0.5, 0, 0.5], [0, 1, 0]);
@@ -116,7 +115,6 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
         rotateY,
         scale,
         opacity,
-        filter,
         willChange: "transform, opacity",
         // Update a CSS variable to control the glow pseudo-element
         '--card-glow': cardGlow,
@@ -128,6 +126,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
       className="gallery-card"
       style={styleOverrides}
     >
+      <motion.div className="absolute inset-0 bg-black pointer-events-none rounded-[inherit] z-10" style={{ opacity: blackoutOpacity }} />
       <motion.div style={{ scale: globalScale, width: '100%', height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
         <div className="story-header">
         <div className="story-brand-icon" style={{ borderColor: cs.color }}>

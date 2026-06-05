@@ -127,7 +127,7 @@ const ServicesGrid: React.FC = () => {
 
       // 3. Zoom into the last card's video container massively to fill the screen
       tl.to('.showcase-card:last-child .card-media', {
-        scale: 40,
+        scale: 8,
         borderRadius: 0,
         duration: 4, // Sped up zoom
         ease: 'power2.inOut',
