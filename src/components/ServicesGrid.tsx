@@ -50,6 +50,42 @@ const services = [
   },
 ];
 
+const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.play().catch(() => {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      loop
+      muted
+      playsInline
+      preload="none"
+      className={className}
+      poster={poster}
+    >
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+};
+
 const ServicesGrid: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -191,16 +227,11 @@ const ServicesGrid: React.FC = () => {
               className="showcase-card"
             >
               <div className="card-media">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+                <LazyVideo
+                  src={service.videoSrc}
                   className="card-video"
                   poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
-                >
-                  <source src={service.videoSrc} type="video/mp4" />
-                </video>
+                />
               </div>
 
               <div className="card-content">

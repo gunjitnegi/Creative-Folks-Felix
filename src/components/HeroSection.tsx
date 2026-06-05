@@ -358,6 +358,7 @@ const HeroSection: React.FC = () => {
               ref={videoRef}
               muted 
               playsInline
+              preload="auto"
             >
               <source src="/hero_bg.mp4" type="video/mp4" />
             </video>

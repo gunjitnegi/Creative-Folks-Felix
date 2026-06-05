@@ -45,6 +45,40 @@ const caseStudies = [
   }
 ];
 
+const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.play().catch(() => {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    }, { threshold: 0.1 });
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      loop
+      muted
+      playsInline
+      preload="none"
+      className={className}
+    />
+  );
+};
+
 // Inner Card Component to isolate useTransform hooks cleanly
 const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
   // Map progress to local offset relative to this card
@@ -103,13 +137,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
       </div>
 
       <div className="story-visuals">
-        <video
-          src={cs.video}
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
+        <LazyVideo src={cs.video} />
       </div>
 
       <motion.div
