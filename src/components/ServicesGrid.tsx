@@ -50,7 +50,7 @@ const services = [
   },
 ];
 
-const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
+const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
@@ -78,9 +78,9 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
       loop
       muted
       playsInline
-      preload="none"
+      preload="metadata"
       className={className}
-      poster={poster}
+      style={{ willChange: "transform" }}
     >
       <source src={src} type="video/mp4" />
     </video>
@@ -231,7 +231,6 @@ const ServicesGrid: React.FC = () => {
                 <LazyVideo
                   src={service.videoSrc}
                   className="card-video"
-                  poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop"
                 />
               </div>
 

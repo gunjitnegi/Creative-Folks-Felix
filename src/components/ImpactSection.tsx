@@ -74,8 +74,9 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
       loop
       muted
       playsInline
-      preload="none"
+      preload="metadata"
       className={className}
+      style={{ willChange: "transform" }}
     />
   );
 };
@@ -116,6 +117,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
         scale,
         opacity,
         filter,
+        willChange: "transform, opacity",
         // Update a CSS variable to control the glow pseudo-element
         '--card-glow': cardGlow,
         zIndex: useTransform(localOffset, (v: number) => 10 - Math.abs(Math.round(v)))
