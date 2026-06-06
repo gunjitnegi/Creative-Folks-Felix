@@ -19,7 +19,7 @@ const caseStudies = [
       { value: '₹12Cr+', label: 'REVENUE' },
       { value: '40.6%', label: 'CONVERSION' }
     ],
-    video: '/impact/v1.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707389/v1_ll5lzz.mp4'
   },
   {
     brand: 'Influencer Collab',
@@ -30,7 +30,7 @@ const caseStudies = [
       { value: '15M+', label: 'REACH' },
       { value: '8.2%', label: 'ENGAGEMENT' }
     ],
-    video: '/impact/v2.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704829/v2_lo4l9r.mp4'
   },
   {
     brand: 'Social Growth',
@@ -41,7 +41,7 @@ const caseStudies = [
       { value: '200K', label: 'FOLLOWERS' },
       { value: '3.5X', label: 'TRAFFIC' }
     ],
-    video: '/impact/v3.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707412/v3_dlrlpd.mp4'
   }
 ];
 

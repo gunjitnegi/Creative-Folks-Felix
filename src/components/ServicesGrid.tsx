@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Camera, Compass, Share2, Users, Zap } from 'lucide-react';
+import { Users, TrendingUp, Video, Clapperboard, Lightbulb, Share2 } from 'lucide-react';
 import React, { useRef } from 'react';
 import './ServicesGrid.css';
 
@@ -14,15 +14,15 @@ const services = [
     desc: 'Partner with the right creators to amplify your message and build authentic trust at scale.',
     icon: <Users size={24} />,
     tags: ['Creator Partnerships', 'Campaign Management', 'Content Strategy', 'ROI Tracking'],
-    videoSrc: '/services/s3.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707436/s3_up8awg.mp4'
   },
   {
     id: '02',
     title: 'Performance Marketing',
     desc: 'ROAS-obsessed paid media across Meta, Google, and emerging channels that drives profitable growth.',
-    icon: <Zap size={24} />,
+    icon: <TrendingUp size={24} />,
     tags: ['Meta Ads', 'Google Ads', 'Retargeting', 'Funnel Optimisation'],
-    videoSrc: '/services/s4.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707439/s4_flaoyj.mp4'
   },
   {
     id: '03',
@@ -30,23 +30,23 @@ const services = [
     desc: 'Platform-native content that grows your audience and converts followers into customers.',
     icon: <Share2 size={24} />,
     tags: ['Content Calendar', 'Community Management', 'Short-Form Video', 'Analytics'],
-    videoSrc: '/services/s5.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707440/s5_p14ss7.mp4'
   },
   {
     id: '04',
     title: 'Brand Strategy',
     desc: 'Define and refine your brand identity to stand out in competitive markets.',
-    icon: <Compass size={24} />,
+    icon: <Lightbulb size={24} />,
     tags: ['Brand Positioning', 'Competitor Analysis', 'Market Research', 'GTM Strategy'],
-    videoSrc: '/services/s1.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707432/s1_viq9qh.mp4'
   },
   {
     id: '05',
     title: 'Content Production',
     desc: 'High-quality, scroll-stopping content that tells your brand story effectively.',
-    icon: <Camera size={24} />,
+    icon: <Video size={24} />,
     tags: ['Video Production', 'Photography', 'Graphic Design', 'Copywriting'],
-    videoSrc: '/services/s2.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707434/s2_ccp4qc.mp4'
   },
 ];
 
@@ -82,7 +82,7 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
       className={className}
       style={{ willChange: "transform" }}
     >
-      <source src={src} type="video/mp4" />
+      <source src={src} />
     </video>
   );
 };

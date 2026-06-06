@@ -356,11 +356,13 @@ const HeroSection: React.FC = () => {
             <video 
               className="mockup-video" 
               ref={videoRef}
+              autoPlay
+              loop
               muted 
               playsInline
               preload="auto"
             >
-              <source src="/hero_bg.mp4" type="video/mp4" />
+              <source src="https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704799/Cinematic_hyper_fast_commerci_pyjtxq.mp4" />
             </video>
 
             {/* Instagram Notification Overlay */}
