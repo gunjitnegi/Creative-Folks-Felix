@@ -10,6 +10,7 @@ const words = ['scaling.', 'growing.', 'converting.', 'winning.'];
 
 const HeroSection: React.FC = () => {
   const [currentWord, setCurrentWord] = useState(0);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -351,7 +352,23 @@ const HeroSection: React.FC = () => {
           </div>
 
           {/* Phone Screen */}
-          <div className="phone-screen">
+          <div className="phone-screen" style={{ position: 'relative' }}>
+            <img 
+              src="https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704799/Cinematic_hyper_fast_commerci_pyjtxq.jpg"
+              alt="Hero thumbnail"
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: isVideoPlaying ? 0 : 1,
+                transition: 'opacity 0.6s ease',
+                zIndex: 1,
+                pointerEvents: 'none'
+              }}
+            />
             <video 
               className="mockup-video" 
               ref={videoRef}
@@ -360,7 +377,8 @@ const HeroSection: React.FC = () => {
               muted 
               playsInline
               preload="auto"
-              poster="https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704799/Cinematic_hyper_fast_commerci_pyjtxq.jpg"
+              onPlaying={() => setIsVideoPlaying(true)}
+              style={{ zIndex: 0 }}
             >
               <source src="https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704799/Cinematic_hyper_fast_commerci_pyjtxq.mp4" />
             </video>

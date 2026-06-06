@@ -227,12 +227,17 @@ const caseStudies = [
 
 const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   React.useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const video = entry.target as HTMLVideoElement;
         if (entry.isIntersecting) {
+          // Setting preload to auto before playing helps some browsers
+          if (video.preload === 'none') {
+            video.preload = 'metadata';
+          }
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -248,17 +253,45 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
   }, []);
 
   return (
-    <video
-      ref={videoRef}
-      src={src}
-      poster={poster}
-      loop
-      muted
-      playsInline
-      preload="metadata"
-      className={className}
-      style={{ willChange: "transform" }}
-    />
+    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: 'inherit' }} className={className}>
+      {poster && (
+        <img 
+          src={poster} 
+          alt="Video thumbnail" 
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: isPlaying ? 0 : 1,
+            transition: 'opacity 0.6s ease',
+            zIndex: 1,
+            pointerEvents: 'none'
+          }}
+        />
+      )}
+      <video
+        ref={videoRef}
+        src={src}
+        loop
+        muted
+        playsInline
+        preload="none"
+        onPlaying={() => setIsPlaying(true)}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          willChange: "transform",
+          zIndex: 0
+        }}
+      />
+    </div>
   );
 };
 

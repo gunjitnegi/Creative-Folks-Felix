@@ -219,14 +219,14 @@ const AboutSection: React.FC = () => {
                 {/* MEASURABLE ICONS */}
                 <motion.div
                   className={`floating-icon-wrapper measurable-icon-1 ${activeKeyword === 'measurable' ? 'glow-active' : ''}`}
-                  animate={{ y: [0, -15, 0], rotate: [0, 5, 0] }}
+                  animate={window.innerWidth > 768 ? { y: [0, -15, 0], rotate: [0, 5, 0] } : {}}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <BarChart2 size={32} />
                 </motion.div>
                 <motion.div
                   className={`floating-icon-wrapper measurable-icon-2 ${activeKeyword === 'measurable' ? 'glow-active' : ''}`}
-                  animate={{ y: [0, 20, 0] }}
+                  animate={window.innerWidth > 768 ? { y: [0, 20, 0] } : {}}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 >
                   <TrendingUp size={28} />
@@ -235,14 +235,14 @@ const AboutSection: React.FC = () => {
                 {/* AUTHENTIC ICONS */}
                 <motion.div
                   className={`floating-icon-wrapper authentic-icon-1 ${activeKeyword === 'authentic' ? 'glow-active' : ''}`}
-                  animate={{ y: [0, -25, 0], rotate: [-10, 10, -10] }}
+                  animate={window.innerWidth > 768 ? { y: [0, -25, 0], rotate: [-10, 10, -10] } : {}}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
                 >
                   <Heart size={36} fill={activeKeyword === 'authentic' ? "#FF6B35" : "none"} />
                 </motion.div>
                 <motion.div
                   className={`floating-icon-wrapper authentic-icon-2 ${activeKeyword === 'authentic' ? 'glow-active' : ''}`}
-                  animate={{ y: [0, 15, 0] }}
+                  animate={window.innerWidth > 768 ? { y: [0, 15, 0] } : {}}
                   transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
                 >
                   <Users size={30} />
@@ -251,7 +251,7 @@ const AboutSection: React.FC = () => {
                 {/* PROFITABLE ICONS */}
                 <motion.div
                   className={`floating-icon-wrapper profitable-icon-1 ${activeKeyword === 'profitable' ? 'glow-active' : ''}`}
-                  animate={{ y: [0, -20, 0], rotate: [0, -15, 0] }}
+                  animate={window.innerWidth > 768 ? { y: [0, -20, 0], rotate: [0, -15, 0] } : {}}
                   transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 2 }}
                 >
                   <Megaphone size={34} />

@@ -467,3 +467,39 @@
   pointer-events: none;
   z-index: 0;
 }
+
+/* --- MOBILE OPTIMIZATIONS FOR PERFORMANCE --- */
+@media (max-width: 768px) {
+  .abstract-shape {
+    filter: none; /* Blurs are GPU killers on mobile */
+    background: rgba(245, 158, 11, 0.05);
+  }
+
+  .orb-core {
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .team-card {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: none;
+  }
+
+  .floating-icon-wrapper {
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  
+  .about-illustration-column {
+    /* Disable complex 3D perspective on mobile */
+    perspective: none;
+  }
+  
+  .parallax-layer {
+    /* Force GPU acceleration without heavy composite */
+    will-change: transform;
+    transform: translateZ(0);
+  }
+}
