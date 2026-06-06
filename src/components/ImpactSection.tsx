@@ -19,7 +19,8 @@ const caseStudies = [
       { value: '₹12Cr+', label: 'REVENUE' },
       { value: '40.6%', label: 'CONVERSION' }
     ],
-    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707389/v1_ll5lzz.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707389/v1_ll5lzz.mp4',
+    poster: '/impact/v1.png'
   },
   {
     brand: 'Influencer Collab',
@@ -30,7 +31,8 @@ const caseStudies = [
       { value: '15M+', label: 'REACH' },
       { value: '8.2%', label: 'ENGAGEMENT' }
     ],
-    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704829/v2_lo4l9r.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704829/v2_lo4l9r.mp4',
+    poster: '/impact/v2.png'
   },
   {
     brand: 'Social Growth',
@@ -41,11 +43,12 @@ const caseStudies = [
       { value: '200K', label: 'FOLLOWERS' },
       { value: '3.5X', label: 'TRAFFIC' }
     ],
-    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707412/v3_dlrlpd.mp4'
+    video: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707412/v3_dlrlpd.mp4',
+    poster: '/impact/v3.png'
   }
 ];
 
-const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
+const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
@@ -71,6 +74,7 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
     <video
       ref={videoRef}
       src={src}
+      poster={poster}
       loop
       muted
       playsInline
@@ -138,7 +142,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale, isMobile }: any)
       </div>
 
       <div className="story-visuals">
-        <LazyVideo src={cs.video} />
+        <LazyVideo src={cs.video} poster={cs.poster} />
       </div>
 
       <motion.div

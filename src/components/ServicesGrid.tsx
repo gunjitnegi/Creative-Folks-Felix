@@ -14,7 +14,8 @@ const services = [
     desc: 'Partner with the right creators to amplify your message and build authentic trust at scale.',
     icon: <Users size={24} />,
     tags: ['Creator Partnerships', 'Campaign Management', 'Content Strategy', 'ROI Tracking'],
-    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707436/s3_up8awg.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707436/s3_up8awg.mp4',
+    poster: '/services/s3.png'
   },
   {
     id: '02',
@@ -22,7 +23,8 @@ const services = [
     desc: 'ROAS-obsessed paid media across Meta, Google, and emerging channels that drives profitable growth.',
     icon: <TrendingUp size={24} />,
     tags: ['Meta Ads', 'Google Ads', 'Retargeting', 'Funnel Optimisation'],
-    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707439/s4_flaoyj.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707439/s4_flaoyj.mp4',
+    poster: '/services/s4.png'
   },
   {
     id: '03',
@@ -30,7 +32,8 @@ const services = [
     desc: 'Platform-native content that grows your audience and converts followers into customers.',
     icon: <Share2 size={24} />,
     tags: ['Content Calendar', 'Community Management', 'Short-Form Video', 'Analytics'],
-    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707440/s5_p14ss7.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707440/s5_p14ss7.mp4',
+    poster: '/services/s5.png'
   },
   {
     id: '04',
@@ -38,7 +41,8 @@ const services = [
     desc: 'Define and refine your brand identity to stand out in competitive markets.',
     icon: <Lightbulb size={24} />,
     tags: ['Brand Positioning', 'Competitor Analysis', 'Market Research', 'GTM Strategy'],
-    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707432/s1_viq9qh.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707432/s1_viq9qh.mp4',
+    poster: '/services/s1.png'
   },
   {
     id: '05',
@@ -46,11 +50,12 @@ const services = [
     desc: 'High-quality, scroll-stopping content that tells your brand story effectively.',
     icon: <Video size={24} />,
     tags: ['Video Production', 'Photography', 'Graphic Design', 'Copywriting'],
-    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707434/s2_ccp4qc.mp4'
+    videoSrc: 'https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780707434/s2_ccp4qc.mp4',
+    poster: '/services/s2.png'
   },
 ];
 
-const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
+const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
@@ -79,8 +84,9 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
       muted
       playsInline
       preload="metadata"
+      poster={poster}
       className={className}
-      style={{ willChange: "transform" }}
+      style={{ willChange: "transform", objectFit: "cover" }}
     >
       <source src={src} />
     </video>
