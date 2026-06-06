@@ -105,7 +105,13 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
   const metricsY = useTransform(localOffset, [-0.3, 0, 0.3], [15, 0, 15]);
 
   // For mobile, bypass the complex 3D transforms
-  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
+  const [isMobile, setIsMobile] = React.useState(typeof window !== 'undefined' && window.innerWidth <= 768);
+  
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const styleOverrides = isMobile 
     ? { position: 'relative', width: '100%', marginBottom: '40px', transform: 'none', filter: 'none', opacity: 1 } as any
@@ -126,8 +132,8 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
       className="gallery-card"
       style={styleOverrides}
     >
-      <motion.div className="absolute inset-0 bg-black pointer-events-none rounded-[inherit] z-10" style={{ opacity: blackoutOpacity }} />
-      <motion.div style={{ scale: globalScale, width: '100%', height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+      <motion.div className="absolute inset-0 bg-black pointer-events-none rounded-[inherit] z-10" style={{ opacity: isMobile ? 0 : blackoutOpacity }} />
+      <motion.div style={{ scale: isMobile ? 1 : globalScale, width: '100%', height: '100%', display: 'flex', flexDirection: 'column', position: 'relative' }}>
         <div className="story-header">
         <div className="story-brand-icon" style={{ borderColor: cs.color }}>
           {React.cloneElement(cs.icon, { color: cs.color })}
