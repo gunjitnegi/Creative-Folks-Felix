@@ -1,4 +1,4 @@
-import { motion, AnimatePresence, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { X } from 'lucide-react';
 import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
