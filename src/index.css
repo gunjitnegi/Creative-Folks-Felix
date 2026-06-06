@@ -137,10 +137,15 @@ video {
   height: 44px;
   background-color: transparent;
   border: 1.5px solid var(--orange);
+  border-radius: 50%; /* Default circle */
   pointer-events: none;
-  z-index: 99999;
+  z-index: 999999;
   transform: translate(-50%, -50%);
-  transition: width 0.3s var(--ease-smooth), height 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth), border 0.3s var(--ease-smooth);
+  transition: width 0.3s var(--ease-smooth), 
+              height 0.3s var(--ease-smooth), 
+              background-color 0.3s var(--ease-smooth), 
+              border-color 0.3s var(--ease-smooth),
+              border-radius 0.3s var(--ease-smooth);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -152,21 +157,48 @@ video {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+  transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
+}
+
+.cursor-icon svg {
+  transition: stroke 0.3s var(--ease-smooth);
 }
 
 /* Hover state: Amoeba highlighted form */
-.custom-cursor.hovering {
+.custom-cursor.hovering,
+.custom-cursor.amoeba-mode {
   width: 90px;
   height: 90px;
   background-color: rgba(229, 78, 27, 0.15); /* Translucent orange fill */
   border: 1.5px solid var(--orange);
-  animation: cursorWobble 3s infinite ease-in-out; /* Slightly faster wobble on hover */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  animation: cursorAmoeba 3s infinite alternate ease-in-out;
 }
 
-.custom-cursor.hovering .cursor-icon {
+@keyframes cursorAmoeba {
+  0% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  100% { border-radius: 60% 40% 30% 70% / 50% 60% 50% 40%; }
+}
+
+.custom-cursor.hovering .cursor-icon,
+.custom-cursor.amoeba-mode .cursor-icon {
   opacity: 0;
   transform: scale(0);
+}
+
+/* Color adaptation for contrast */
+.custom-cursor.black-mode {
+  border-color: #050505;
+}
+
+.custom-cursor.black-mode .cursor-icon svg {
+  stroke: #050505;
+}
+
+.custom-cursor.black-mode.hovering,
+.custom-cursor.black-mode.amoeba-mode {
+  background-color: rgba(5, 5, 5, 0.15);
+  border-color: #050505;
 }
 
 /* ── Scroll Animations ── */

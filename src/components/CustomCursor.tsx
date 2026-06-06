@@ -26,6 +26,21 @@ const CustomCursor: React.FC = () => {
         let hovering = false;
         const r = 22; // Outer ring radius
 
+        // Center hit-test for specific states
+        const centerEl = document.elementFromPoint(e.clientX, e.clientY);
+        let colorMode = 'orange';
+        let isAmoeba = false;
+
+        if (centerEl) {
+          const colorTarget = centerEl.closest('[data-cursor-color]');
+          if (colorTarget) {
+            colorMode = colorTarget.getAttribute('data-cursor-color') || 'orange';
+          }
+          if (centerEl.closest('[data-cursor-style="amoeba"]')) {
+            isAmoeba = true;
+          }
+        }
+
         // 8 points around the circle + center point
         const points = [
           { x: e.clientX, y: e.clientY },
@@ -40,9 +55,7 @@ const CustomCursor: React.FC = () => {
         ];
 
         for (const p of points) {
-          // Keep points within viewport bounds
           if (p.x < 0 || p.y < 0 || p.x > window.innerWidth || p.y > window.innerHeight) continue;
-          
           const el = document.elementFromPoint(p.x, p.y);
           if (isInteractive(el)) {
             hovering = true;
@@ -50,11 +63,14 @@ const CustomCursor: React.FC = () => {
           }
         }
 
-        if (hovering) {
-          cursor.classList.add('hovering');
-        } else {
-          cursor.classList.remove('hovering');
-        }
+        if (hovering) cursor.classList.add('hovering');
+        else cursor.classList.remove('hovering');
+
+        if (isAmoeba) cursor.classList.add('amoeba-mode');
+        else cursor.classList.remove('amoeba-mode');
+
+        if (colorMode === 'black') cursor.classList.add('black-mode');
+        else cursor.classList.remove('black-mode');
       });
     };
 

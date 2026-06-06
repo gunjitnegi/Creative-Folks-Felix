@@ -60,7 +60,7 @@ const FooterCTA: React.FC = () => {
       {/* CTA Section */}
       <div className="cta-wrapper" ref={ctaRef} id="contact">
         <div className="atmospheric-glow" />
-        <div className="cta-card">
+        <div className="cta-card" data-cursor-color="black">
           <h2 className="cta-headline">
             <span className="word-mask"><span className="word-inner">Ready</span></span>{' '}
             <span className="word-mask"><span className="word-inner">to</span></span>{' '}

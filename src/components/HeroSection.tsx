@@ -53,12 +53,7 @@ const HeroSection: React.FC = () => {
     const textEase = "cubic-bezier(0.76, 0, 0.24, 1)";
     const zoomEase = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
 
-    const tl = gsap.timeline({ 
-      onComplete: () => {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-      }
-    });
+    const tl = gsap.timeline();
 
     // 1. Initial setup — everything hidden, black screen with only notification visible
     gsap.set(['.hero-badge'], { opacity: 0, y: 20 });
@@ -230,6 +225,10 @@ const HeroSection: React.FC = () => {
         if(counters[1]) counters[1].innerHTML = prefixes[1] + Math.floor(obj.v1) + suffixes[1];
         if(counters[2]) counters[2].innerHTML = prefixes[2] + Math.floor(obj.v2) + suffixes[2];
         if(counters[3]) counters[3].innerHTML = prefixes[3] + Math.floor(obj.v3) + suffixes[3];
+      },
+      onComplete: () => {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
       }
     }, 'zoomStart+=1.0');
 

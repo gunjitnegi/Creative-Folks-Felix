@@ -59,7 +59,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transform-style: preserve-3d;
 }
 
 /* ── Cinematic Spotlight ── */
@@ -113,11 +112,13 @@
   padding: 40px;
   display: flex;
   flex-direction: column;
-  transform-style: preserve-3d;
   will-change: transform, opacity, filter;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.05),
+              0 20px 40px -10px rgba(0,0,0,0.8),
+              0 0 60px calc(var(--card-glow, 0) * 20px) rgba(245, 158, 11, calc(var(--card-glow, 0) * 0.15));
   /* Physical Floor Reflection using WebKit */
-  -webkit-box-reflect: below 10px linear-gradient(transparent 70%, rgba(255,255,255,0.15));
-  box-shadow: 0 40px 100px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+  -webkit-box-reflect: below calc(20px + calc(var(--card-glow, 0) * 10px)) linear-gradient(transparent 70%, rgba(255,255,255,0.15));
+  transition: box-shadow 0.5s ease, -webkit-box-reflect 0.5s ease;
 }
 
 /* Orange top glow for the active card */
