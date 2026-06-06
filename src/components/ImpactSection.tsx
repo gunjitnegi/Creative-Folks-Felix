@@ -264,8 +264,6 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
 
 // Inner Card Component to isolate useTransform hooks cleanly
 const GalleryCard = ({ cs, index, scrollYProgress, globalScale, isMobile, openModal, isActive }: any) => {
-  const { openContact } = useOverlay();
-
   // Map progress to local offset relative to this card for purely 3D positioning
   const localOffset = useTransform(scrollYProgress, (p: number) => index - (p * 2));
 
