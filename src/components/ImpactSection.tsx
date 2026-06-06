@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { ArrowRight, Share2, ShoppingBag, Star } from 'lucide-react';
 import React, { useRef, useState, useEffect } from 'react';
-import { useOverlay } from '../context/OverlayContext';
+
 import './ImpactSection.css';
 import CaseStudyModal from './CaseStudyModal';
 
