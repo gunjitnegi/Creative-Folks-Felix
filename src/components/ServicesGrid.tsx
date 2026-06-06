@@ -1,7 +1,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Users, TrendingUp, Video, Clapperboard, Lightbulb, Share2 } from 'lucide-react';
+import { Users, TrendingUp, Video, Lightbulb, Share2 } from 'lucide-react';
 import React, { useRef } from 'react';
 import './ServicesGrid.css';
 
