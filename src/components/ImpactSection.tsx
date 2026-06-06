@@ -143,7 +143,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale, isMobile }: any)
 
       <motion.div
         className="story-metrics"
-        style={{ opacity: metricsOpacity, y: metricsY }}
+        style={{ opacity: isMobile ? 1 : metricsOpacity, y: isMobile ? 0 : metricsY }}
       >
         {cs.metrics.map((m: {value: string, label: string}, mIdx: number) => (
           <div key={mIdx} className="metric-pill">
