@@ -324,7 +324,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale, isMobile, openMo
         {cs.metrics.map((m: {value: string, label: string}, mIdx: number) => (
           <div key={mIdx} className="metric-pill">
             <span className="m-value" style={{ color: cs.color }}>
-              <AnimatedNumber value={m.value} isActive={isActive} />
+              <AnimatedNumber value={m.value} isActive={isMobile || isActive} />
             </span>
             <span className="m-label">{m.label}</span>
           </div>

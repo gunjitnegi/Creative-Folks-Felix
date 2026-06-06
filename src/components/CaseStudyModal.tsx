@@ -31,16 +31,13 @@ interface CaseStudyModalProps {
 
 const AnimatedNumber = ({ value }: { value: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   const motionValue = useMotionValue(0);
   const springValue = useSpring(motionValue, { stiffness: 50, damping: 20 });
 
   useEffect(() => {
-    if (inView) {
-      const num = parseFloat(value.replace(/[^0-9.]/g, ''));
-      motionValue.set(num);
-    }
-  }, [inView, value]);
+    const num = parseFloat(value.replace(/[^0-9.]/g, ''));
+    motionValue.set(num);
+  }, [value, motionValue]);
 
   useEffect(() => {
     return springValue.on("change", (latest) => {
