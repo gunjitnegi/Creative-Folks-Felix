@@ -82,7 +82,7 @@ const LazyVideo = ({ src, className }: { src: string, className?: string }) => {
 };
 
 // Inner Card Component to isolate useTransform hooks cleanly
-const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
+const GalleryCard = ({ cs, index, scrollYProgress, globalScale, isMobile }: any) => {
   // Map progress to local offset relative to this card
   // progress 0 -> index 0 active
   // progress 0.5 -> index 1 active
@@ -104,14 +104,7 @@ const GalleryCard = ({ cs, index, scrollYProgress, globalScale }: any) => {
   const metricsOpacity = useTransform(localOffset, [-0.3, 0, 0.3], [0, 1, 0]);
   const metricsY = useTransform(localOffset, [-0.3, 0, 0.3], [15, 0, 15]);
 
-  // For mobile, bypass the complex 3D transforms
-  const [isMobile, setIsMobile] = React.useState(typeof window !== 'undefined' && window.innerWidth <= 768);
-  
-  React.useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  // Mobile is passed in as a prop now
 
   const styleOverrides = isMobile 
     ? { position: 'relative', width: '100%', marginBottom: '40px', transform: 'none', filter: 'none', opacity: 1 } as any
@@ -171,6 +164,14 @@ const ImpactSection: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollYProgress = useMotionValue(0);
 
+  const [isMobile, setIsMobile] = React.useState(typeof window !== 'undefined' && window.innerWidth <= 768);
+  
+  React.useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   useGSAP(() => {
     if (window.innerWidth > 768) {
       ScrollTrigger.create({
@@ -221,18 +222,22 @@ const ImpactSection: React.FC = () => {
       {/* Pure black overlay that fades out to reveal the gallery natively from darkness */}
       <motion.div 
         className="absolute inset-0 z-50 pointer-events-none bg-[#050505]"
-        style={{ opacity: globalDarkness }}
+        style={{ opacity: isMobile ? 0 : globalDarkness }}
       />
 
       {/* Premium Cinematic Lighting Setup */}
-      <motion.div
-        className="cinematic-spotlight"
-        style={{ x: spotlightX, opacity: spotlightOpacity }}
-      />
-      <motion.div className="floor-reflection" style={{ opacity: spotlightOpacity }} />
+      {!isMobile && (
+        <>
+          <motion.div
+            className="cinematic-spotlight"
+            style={{ x: spotlightX, opacity: spotlightOpacity }}
+          />
+          <motion.div className="floor-reflection" style={{ opacity: spotlightOpacity }} />
+        </>
+      )}
 
       {/* Title that stays fixed during pin */}
-      <motion.div className="gallery-titles" style={{ opacity: spotlightOpacity }}>
+      <motion.div className="gallery-titles" style={{ opacity: isMobile ? 1 : spotlightOpacity }}>
         <div className="gallery-kicker">Case Studies</div>
       </motion.div>
 
@@ -245,6 +250,7 @@ const ImpactSection: React.FC = () => {
             index={index}
             scrollYProgress={carouselProgress}
             globalScale={globalScale}
+            isMobile={isMobile}
           />
         ))}
       </div>
