@@ -226,34 +226,51 @@ const caseStudies = [
 ];
 
 const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const isMobileDevice = typeof window !== 'undefined' && window.innerWidth <= 768;
 
+  // Observe visibility
   React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
-          // Setting preload to auto before playing helps some browsers
-          if (video.preload === 'none') {
-            video.preload = 'metadata';
-          }
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        setIsVisible(entry.isIntersecting);
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.3, rootMargin: '100px' });
 
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  // Play/pause based on visibility
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isVisible) {
+      if (video.preload === 'none') video.preload = 'metadata';
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+      // On mobile, aggressively free memory by resetting the video
+      if (isMobileDevice) {
+        video.removeAttribute('src');
+        video.load(); // forces browser to release the buffered data
+        setIsPlaying(false);
+      }
+    }
+  }, [isVisible, isMobileDevice]);
+
+  // When video becomes visible again on mobile, re-set the src
+  const videoSrc = (!isMobileDevice || isVisible) ? src : undefined;
+
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: 'inherit' }} className={className}>
+    <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: 'inherit' }} className={className}>
       {poster && (
         <img 
           src={poster} 
@@ -274,7 +291,7 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
       )}
       <video
         ref={videoRef}
-        src={src}
+        src={videoSrc}
         loop
         muted
         playsInline
@@ -287,7 +304,7 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          willChange: "transform",
+          willChange: isMobileDevice ? 'auto' : 'transform',
           zIndex: 0
         }}
       />

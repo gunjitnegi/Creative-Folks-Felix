@@ -56,33 +56,47 @@ const services = [
 ];
 
 const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, className?: string }) => {
+  const containerRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const isMobileDevice = typeof window !== 'undefined' && window.innerWidth <= 768;
 
   React.useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) {
-          if (video.preload === 'none') {
-            video.preload = 'metadata';
-          }
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        setIsVisible(entry.isIntersecting);
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.3, rootMargin: '100px' });
 
-    if (videoRef.current) {
-      observer.observe(videoRef.current);
-    }
-
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (isVisible) {
+      if (video.preload === 'none') video.preload = 'metadata';
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+      if (isMobileDevice) {
+        video.removeAttribute('src');
+        video.load();
+        setIsPlaying(false);
+      }
+    }
+  }, [isVisible, isMobileDevice]);
+
+  const videoSrc = (!isMobileDevice || isVisible) ? src : undefined;
+
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: 'inherit' }} className={className}>
+    <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', borderRadius: 'inherit' }} className={className}>
       {poster && (
         <img 
           src={poster} 
@@ -103,7 +117,7 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
       )}
       <video
         ref={videoRef}
-        src={src}
+        src={videoSrc}
         loop
         muted
         playsInline
@@ -116,7 +130,7 @@ const LazyVideo = ({ src, poster, className }: { src: string, poster?: string, c
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          willChange: "transform",
+          willChange: isMobileDevice ? 'auto' : 'transform',
           zIndex: 0
         }}
       />
@@ -267,6 +281,7 @@ const ServicesGrid: React.FC = () => {
               <div className="card-media">
                 <LazyVideo
                   src={service.videoSrc}
+                  poster={service.poster}
                   className="card-video"
                 />
               </div>

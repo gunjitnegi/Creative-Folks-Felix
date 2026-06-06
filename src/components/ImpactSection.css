@@ -300,8 +300,23 @@
     transform: none !important;
     opacity: 1 !important;
     filter: none !important;
+    /* Kill expensive GPU effects on mobile */
+    -webkit-box-reflect: none;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.05);
+    will-change: auto;
+  }
+  .gallery-card::before {
+    /* Disable the glow pseudo-element entirely */
+    display: none;
   }
   .story-visuals video {
     height: auto;
+  }
+  .story-visuals img {
+    border-radius: 8px;
+  }
+  .cinematic-spotlight,
+  .floor-reflection {
+    display: none; /* Don't render these at all on mobile */
   }
 }

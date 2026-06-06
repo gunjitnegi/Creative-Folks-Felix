@@ -352,7 +352,7 @@ const HeroSection: React.FC = () => {
           </div>
 
           {/* Phone Screen */}
-          <div className="phone-screen" style={{ position: 'relative' }}>
+          <div className="phone-screen">
             <img 
               src="https://res.cloudinary.com/dmpqopfkm/video/upload/q_auto/f_auto/v1780704799/Cinematic_hyper_fast_commerci_pyjtxq.jpg"
               alt="Hero thumbnail"
