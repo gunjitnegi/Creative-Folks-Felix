@@ -8,7 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const words = ['scaling.', 'growing.', 'converting.', 'winning.'];
 
-const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  startAnimation?: boolean;
+}
+
+const HeroSection: React.FC<HeroSectionProps> = ({ startAnimation = false }) => {
   const [currentWord, setCurrentWord] = useState(0);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -46,6 +50,9 @@ const HeroSection: React.FC = () => {
   }, []);
 
   // Entrance animations and Zoom-Out effect
+  // Build the timeline on mount but keep it paused — it plays when startAnimation flips
+  const heroTlRef = useRef<gsap.core.Timeline | null>(null);
+
   useGSAP(() => {
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
@@ -54,14 +61,16 @@ const HeroSection: React.FC = () => {
     const textEase = "cubic-bezier(0.76, 0, 0.24, 1)";
     const zoomEase = "cubic-bezier(0.25, 0.46, 0.45, 0.94)";
 
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({ paused: true });
+    heroTlRef.current = tl;
 
     // 1. Initial setup — everything hidden, black screen with only notification visible
     gsap.set(['.hero-badge'], { opacity: 0, y: 20 });
     gsap.set('.text-rotator', { opacity: 0, y: 20 });
     gsap.set(['.phone-dynamic-island', '.phone-glass-reflection', '.phone-side-btn', '.phone-status-bar'], { opacity: 0 });
     gsap.set('.hero-headline', { opacity: 0 });
-    gsap.set('.navbar', { opacity: 0, y: -30 }); 
+    const navEl = document.querySelector('.floating-nav-wrapper');
+    if (navEl) gsap.set(navEl, { opacity: 0, y: -30 });
 
     // Calculate perfect center Y offset dynamically to ensure the notification is perfectly centered regardless of text/screen size
     const wrapper = document.querySelector('.hero-mockup-wrapper');
@@ -92,7 +101,7 @@ const HeroSection: React.FC = () => {
     // Show headline container
     .to('.hero-headline', { opacity: 1, duration: 0.01 })
     // Show navbar
-    .to('.navbar', { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, '<')
+    .to(navEl, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, '<')
     // Animate the masked words up (staggered)
     .fromTo('.word-inner',
       { yPercent: 110 },
@@ -106,7 +115,7 @@ const HeroSection: React.FC = () => {
     .add('zoomStart', "+=0.1")
     
     // Background fades to #111111 exactly as zoom out begins
-    .to('.hero-section', {
+    .to(heroRef.current, {
       backgroundColor: '#111111', 
       duration: 0.6,
       ease: 'power2.inOut',
@@ -233,7 +242,14 @@ const HeroSection: React.FC = () => {
       }
     }, 'zoomStart+=1.0');
 
-  }, { scope: heroRef });
+  }, { scope: heroRef, dependencies: [] });
+
+  // Play the entrance timeline when startAnimation becomes true
+  useEffect(() => {
+    if (startAnimation && heroTlRef.current) {
+      heroTlRef.current.play();
+    }
+  }, [startAnimation]);
 
   return (
     <section className="hero-section" ref={heroRef} id="hero">
@@ -376,7 +392,7 @@ const HeroSection: React.FC = () => {
               loop
               muted 
               playsInline
-              preload="auto"
+              preload="metadata"
               onPlaying={() => setIsVideoPlaying(true)}
               style={{ zIndex: 0 }}
             >
